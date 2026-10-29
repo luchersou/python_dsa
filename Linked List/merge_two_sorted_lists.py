@@ -17,6 +17,12 @@
 # Espaço: O(1)
 # ---------------------------------------------------------------------------
 
+class No:
+    def __init__(self, valor=0, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
 def mesclar_listas_ordenadas(lista1: No, lista2: No) -> No:
     no_fictício = No(valor=None)  # nó auxiliar, não faz parte do resultado
     atual = no_fictício

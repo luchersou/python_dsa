@@ -17,6 +17,12 @@
 # Espaço: O(1)
 # ---------------------------------------------------------------------------
 
+class No:
+    def __init__(self, valor=0, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
 def trocar_pares(cabeca: No) -> No:
     no_fictício = No(valor=None, proximo=cabeca)
     no_anterior_ao_par = no_fictício

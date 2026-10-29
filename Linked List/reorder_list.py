@@ -18,6 +18,12 @@
 # Espaço: O(1)
 # ---------------------------------------------------------------------------
 
+class No:
+    def __init__(self, valor=0, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
 def reordenar_lista(cabeca: No) -> None:
     if cabeca is None or cabeca.proximo is None:
         return
@@ -34,7 +40,7 @@ def reordenar_lista(cabeca: No) -> None:
     lento.proximo = None  # corta a ligação entre as duas metades
     primeira_metade = cabeca
 
-    # PASSO 2: inverter a segunda metade (mesma lógica do exercício 52)
+    # PASSO 2: inverter a segunda metade (mesma lógica do 206. Reverse Linked List)
     anterior = None
     atual = segunda_metade
     while atual is not None:

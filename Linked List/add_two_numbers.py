@@ -18,6 +18,12 @@
 # Espaço: O(max(m, n)) para a lista resultado (O(1) extra)
 # ---------------------------------------------------------------------------
 
+class No:
+    def __init__(self, valor=0, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
 def somar_dois_numeros(lista1: No, lista2: No) -> No:
     no_fictício = No(valor=None)
     atual_resultado = no_fictício

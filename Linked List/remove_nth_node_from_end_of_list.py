@@ -16,6 +16,12 @@
 # Espaço: O(1)
 # ---------------------------------------------------------------------------
 
+class No:
+    def __init__(self, valor=0, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
 def remover_enesimo_do_fim(cabeca: No, n: int) -> No:
     no_fictício = No(valor=None, proximo=cabeca)
     ponteiro_frente = no_fictício

@@ -15,6 +15,12 @@
 # Espaço: O(1)
 # ---------------------------------------------------------------------------
 
+class No:
+    def __init__(self, valor=0, proximo=None):
+        self.valor = valor
+        self.proximo = proximo
+
+
 def inverter_lista(cabeca: No) -> No:
     anterior = None
     atual = cabeca
