@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 239. Sliding Window Maximum
+# https://leetcode.com/problems/sliding-window-maximum/
+#
+# Problema: dado um array nums e uma janela de tamanho k que desliza da
+# esquerda para a direita, retornar o máximo de cada posição da janela.
+#
+# Exemplo:
+#   Entrada: nums = [1,3,-1,-3,5,3,6,7], k = 3
+#   Saída: [3,3,5,5,6,7]
+#   Explicação: as janelas [1,3,-1], [3,-1,-3], [-1,-3,5], [-3,5,3],
+#   [5,3,6] e [3,6,7] têm máximos 3, 3, 5, 5, 6 e 7.
+#
+# Abordagem: deque monotônico de índices com valores decrescentes; remove do
+# início índices fora da janela e do fim valores <= ao novo. O início do
+# deque é sempre o máximo da janela.
+#
+# Tempo: O(n)
+# Espaço: O(k)   (deque; sem contar a saída)
+# ---------------------------------------------------------------------------
+
 from collections import deque
 
 def max_sliding_window(nums, k):

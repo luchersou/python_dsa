@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 567. Permutation in String
+# https://leetcode.com/problems/permutation-in-string/
+#
+# Problema: dadas as strings s1 e s2, retornar true se s2 contém alguma
+# permutação de s1 como substring, ou false caso contrário.
+#
+# Exemplo:
+#   Entrada: s1 = "ab", s2 = "eidbaooo"
+#   Saída: true
+#   Explicação: s2 contém uma permutação de s1 ("ba").
+#
+# Abordagem: janela de tamanho fixo len(s1) sobre s2 com um Counter; a cada
+# passo adiciona o caractere que entra, remove o que sai e compara com o
+# Counter de s1.
+#
+# Tempo: O(n1 + n2 * k)   (n1 = len(s1), n2 = len(s2), k = caracteres
+#        distintos, no máx. 26, custo de comparar os Counters)
+# Espaço: O(k)
+# ---------------------------------------------------------------------------
+
 from collections import Counter
 
 def check_inclusion(s1, s2):

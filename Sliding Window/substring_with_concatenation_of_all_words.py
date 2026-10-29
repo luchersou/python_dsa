@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 30. Substring with Concatenation of All Words
+# https://leetcode.com/problems/substring-with-concatenation-of-all-words/
+#
+# Problema: dada uma string s e um array words de strings de mesmo tamanho,
+# retornar os índices iniciais de todas as substrings de s que sejam a
+# concatenação de todas as palavras de words, em qualquer ordem.
+#
+# Exemplo:
+#   Entrada: s = "barfoothefoobarman", words = ["foo","bar"]
+#   Saída: [0,9]
+#   Explicação: a substring no índice 0 é "barfoo" e no índice 9 é "foobar",
+#   ambas concatenações de uma permutação de words.
+#
+# Abordagem: para cada deslocamento em [0, w), janela deslizante andando de
+# palavra em palavra com Counter; encolhe quando uma palavra excede a
+# contagem e reinicia ao encontrar uma palavra inválida.
+#
+# Tempo: O(n * w + m * w)   (n = len(s), m = len(words), w = tamanho da
+#        palavra; cada fatia custa O(w))
+# Espaço: O(m * w)
+# ---------------------------------------------------------------------------
+
 from collections import Counter
 
 def find_substring(s, words):

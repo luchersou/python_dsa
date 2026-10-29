@@ -1,3 +1,22 @@
+# ---------------------------------------------------------------------------
+# 3. Longest Substring Without Repeating Characters
+# https://leetcode.com/problems/longest-substring-without-repeating-characters/
+#
+# Problema: dada uma string s, encontrar o tamanho da maior substring sem
+# caracteres repetidos.
+#
+# Exemplo:
+#   Entrada: s = "abcabcbb"
+#   Saída: 3
+#   Explicação: a resposta é "abc", com tamanho 3.
+#
+# Abordagem: janela deslizante com um set dos caracteres da janela; quando o
+# caractere novo já está no set, encolhe pela esquerda até removê-lo.
+#
+# Tempo: O(n)
+# Espaço: O(min(n, k))   (k = tamanho do alfabeto)
+# ---------------------------------------------------------------------------
+
 def length_of_longest_substring(s):
     caracteres_na_janela = set()
     esquerda = 0
