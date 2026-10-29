@@ -9,11 +9,10 @@
 #   Entrada: s = "anagram", t = "nagaram"
 #   Saída: true
 #
-# Abordagem: duas versões. A primeira compara os Counter das duas strings; a
-# segunda compara as strings ordenadas (como têm o mesmo nome, a segunda
-# definição é a que vale ao importar o módulo).
+# Abordagem: duas versões. is_anagram compara os Counter das duas strings;
+# is_anagram_ordenando compara as strings ordenadas.
 #
-# Tempo: O(n) com Counter; O(n log n) com sorted
+# Tempo: is_anagram: O(n); is_anagram_ordenando: O(n log n)
 # Espaço: O(n)
 # ---------------------------------------------------------------------------
 
@@ -25,8 +24,7 @@ def is_anagram(s, t):
     return Counter(s) == Counter(t)
 
 
-
-def is_anagram(s, t):
+def is_anagram_ordenando(s, t):
     if len(s) != len(t):
         return False
     return sorted(s) == sorted(t)
