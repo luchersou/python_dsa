@@ -1,3 +1,21 @@
+# ---------------------------------------------------------------------------
+# 215. Kth Largest Element in an Array
+# https://leetcode.com/problems/kth-largest-element-in-an-array/
+#
+# Problema: dado um array de inteiros e um inteiro k, retornar o k-ésimo maior
+# elemento do array (na ordem ordenada, não o k-ésimo distinto).
+#
+# Exemplo:
+#   Entrada: nums = [3,2,1,5,6,4], k = 2
+#   Saída: 5
+#
+# Abordagem: min-heap com no máximo k elementos; quando passa de k, removemos
+# o menor. No fim, o topo do heap é o k-ésimo maior.
+#
+# Tempo: O(n log k)
+# Espaço: O(k)
+# ---------------------------------------------------------------------------
+
 import heapq
 
 

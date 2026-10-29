@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 621. Task Scheduler
+# https://leetcode.com/problems/task-scheduler/
+#
+# Problema: dadas tarefas (letras) e um intervalo n, cada tarefa leva 1 unidade
+# de tempo e tarefas iguais precisam de pelo menos n unidades entre si (a CPU
+# pode ficar ociosa). Retornar o menor tempo total para executar todas.
+#
+# Exemplo:
+#   Entrada: tasks = ["A","A","A","B","B","B"], n = 2
+#   Saída: 8
+#   Explicação: uma sequência possível é
+#   A -> B -> ocioso -> A -> B -> ocioso -> A -> B.
+#
+# Abordagem: simulação. Max-heap com as contagens restantes; a cada unidade de
+# tempo executamos a tarefa mais frequente disponível e a colocamos numa fila
+# de espera até poder voltar ao heap.
+#
+# Tempo: O(t + T)   (t = quantidade de tarefas, T = tempo total retornado;
+#        o heap tem no máximo 26 tarefas distintas)
+# Espaço: O(1)   (no máximo 26 tarefas distintas no heap e na fila)
+# ---------------------------------------------------------------------------
+
 import heapq
 from collections import Counter, deque
 

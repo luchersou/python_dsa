@@ -1,16 +1,30 @@
-import heapq
-
-
 # ---------------------------------------------------------------------------
 # 295. Find Median from Data Stream
-# Dividimos os números em duas metades:
-# - metade_menor: max-heap (guardamos valores negativos, pois o heapq é min-heap)
+# https://leetcode.com/problems/find-median-from-data-stream/
+#
+# Problema: implementar uma estrutura que recebe números um a um (addNum) e
+# retorna a mediana de todos os números recebidos até agora (findMedian).
+#
+# Exemplo:
+#   Entrada: ["MedianFinder", "addNum", "addNum", "findMedian", "addNum",
+#             "findMedian"]
+#            [[], [1], [2], [], [3], []]
+#   Saída: [null, null, null, 1.5, null, 2.0]
+#
+# Abordagem: dividimos os números em duas metades:
+# - metade_menor: max-heap (guardamos valores negativos, pois o heapq é
+#   min-heap)
 # - metade_maior: min-heap
 # Mantemos metade_menor com o mesmo tamanho ou um elemento a mais.
 # A mediana fica sempre no topo dos heaps.
-# Tempo: O(log n) para adicionar, O(1) para a mediana
+#
+# Tempo: O(log n) por adicionar_numero, O(1) por encontrar_mediana
 # Espaço: O(n)
 # ---------------------------------------------------------------------------
+
+import heapq
+
+
 class MedianFinder:
     def __init__(self):
         self.metade_menor = []

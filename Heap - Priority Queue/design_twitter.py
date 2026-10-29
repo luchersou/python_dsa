@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 355. Design Twitter
+# https://leetcode.com/problems/design-twitter/
+#
+# Problema: projetar um Twitter simplificado: postar tweets, seguir e deixar
+# de seguir usuários e obter o feed com os 10 tweets mais recentes do
+# próprio usuário e de quem ele segue (do mais recente ao mais antigo).
+#
+# Exemplo:
+#   Entrada: ["Twitter", "postTweet", "getNewsFeed", "follow", "postTweet",
+#             "getNewsFeed", "unfollow", "getNewsFeed"]
+#            [[], [1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]
+#   Saída: [null, null, [5], null, null, [6, 5], null, [5]]
+#
+# Abordagem: cada usuário guarda seus tweets como (tempo, id), com tempo
+# decrescente. No feed, colocamos o último tweet de cada usuário relevante
+# num min-heap e fazemos um merge de k listas, parando em 10 tweets.
+#
+# Tempo: O(1) por postar/seguir/deixar_de_seguir;
+#        O(f log f) por obter_feed   (f = quantidade de usuários seguidos)
+# Espaço: O(t + s)   (t = total de tweets, s = total de relações de seguir)
+# ---------------------------------------------------------------------------
+
 import heapq
 from collections import defaultdict
 
