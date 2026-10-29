@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 230. Kth Smallest Element in a BST
+# https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+#
+# Problema: Dada a raiz de uma árvore binária de busca (BST) e um inteiro k,
+# retorne o k-ésimo menor valor (contando a partir de 1) entre os nós.
+#
+# Exemplo:
+#   Entrada: root = [3,1,4,null,2], k = 1
+#   Saída: 1
+#
+# Abordagem: Numa BST, o percurso em ordem (esquerda -> nó -> direita)
+# visita os valores em ordem crescente. Fazemos esse percurso iterativo com
+# uma pilha (desce tudo à esquerda, desempilha, conta, vai para a direita)
+# e PARAMOS assim que o contador chega em k.
+#
+# Tempo: O(h + k)   (h = altura da árvore; desce até o menor e visita k nós)
+# Espaço: O(h)   (a pilha guarda no máximo um caminho raiz -> folha)
+# ---------------------------------------------------------------------------
+
+
 class No:
     """Nó de uma árvore binária."""
  
@@ -7,24 +28,6 @@ class No:
         self.direita = direita
  
  
-# ---------------------------------------------------------------------------
-# Kth Smallest Element in a BST
-# Numa BST, o percurso em ordem (esquerda -> nó -> direita) visita os
-# valores em ordem crescente. Então o k-ésimo menor é simplesmente o
-# k-ésimo nó visitado nesse percurso.
-#
-# Fazemos o percurso de forma iterativa, com uma pilha, para poder PARAR
-# assim que chegarmos no k-ésimo nó, sem percorrer a árvore inteira.
-#
-# Passo a passo:
-#   1. Desce o máximo possível pela esquerda, empilhando os nós no caminho.
-#   2. Desempilha um nó: esse é o próximo menor valor. Conta +1.
-#   3. Se o contador chegou em k, achamos a resposta.
-#   4. Senão, repete o processo a partir da subárvore direita desse nó.
-#
-# Tempo: O(h + k) — desce até o menor nó (altura h) e visita k nós.
-# Espaço: O(h) — a pilha guarda no máximo um caminho da raiz até uma folha.
-# ---------------------------------------------------------------------------
 def k_esimo_menor_elemento(raiz, k):
     pilha = []
     no_atual = raiz

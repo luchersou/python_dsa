@@ -1,3 +1,23 @@
+# ---------------------------------------------------------------------------
+# 104. Maximum Depth of Binary Tree
+# https://leetcode.com/problems/maximum-depth-of-binary-tree/
+#
+# Problema: Dada a raiz de uma árvore binária, retorne sua profundidade
+# máxima: o número de nós no caminho mais longo da raiz até a folha mais
+# distante.
+#
+# Exemplo:
+#   Entrada: root = [3,9,20,null,null,15,7]
+#   Saída: 3
+#
+# Abordagem: Recursão: profundidade máxima = 1 + a maior profundidade entre
+# as duas subárvores (árvore vazia tem profundidade 0).
+#
+# Tempo: O(n)   (n = número de nós)
+# Espaço: O(h)   (h = altura da árvore, pilha de recursão)
+# ---------------------------------------------------------------------------
+
+
 class No:
     """Nó de uma árvore binária."""
  
@@ -7,12 +27,6 @@ class No:
         self.direita = direita
 
 
-# ---------------------------------------------------------------------------
-# 63. Maximum Depth of Binary Tree
-# Profundidade máxima = 1 + a maior profundidade entre as duas subárvores.
-# Tempo: O(n)
-# Espaço: O(h)
-# ---------------------------------------------------------------------------
 def profundidade_maxima(raiz):
     if raiz is None:
         return 0
@@ -21,4 +35,3 @@ def profundidade_maxima(raiz):
     profundidade_direita = profundidade_maxima(raiz.direita)
  
     return 1 + max(profundidade_esquerda, profundidade_direita)
- 

@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 110. Balanced Binary Tree
+# https://leetcode.com/problems/balanced-binary-tree/
+#
+# Problema: Dada uma árvore binária, determine se ela é balanceada em altura:
+# para todo nó, a diferença de altura entre as subárvores esquerda e direita
+# é no máximo 1.
+#
+# Exemplo:
+#   Entrada: root = [3,9,20,null,null,15,7]
+#   Saída: true
+#
+# Abordagem: DFS pós-ordem que calcula a altura de cada nó. Usamos -1 como
+# "sinal de desequilíbrio encontrado" para parar de recalcular alturas assim
+# que descobrimos que a árvore não está balanceada.
+#
+# Tempo: O(n)   (n = número de nós)
+# Espaço: O(h)   (h = altura da árvore, pilha de recursão)
+# ---------------------------------------------------------------------------
+
+
 class No:
     """Nó de uma árvore binária."""
  
@@ -7,15 +28,6 @@ class No:
         self.direita = direita
 
 
-# ---------------------------------------------------------------------------
-# 65. Balanced Binary Tree
-# Uma árvore é balanceada se, para todo nó, a diferença de altura entre as
-# subárvores esquerda e direita for no máximo 1.
-# Usamos -1 como um "sinal de desequilíbrio encontrado" para poder parar
-# de recalcular alturas assim que descobrimos que não está balanceada.
-# Tempo: O(n)
-# Espaço: O(h)
-# ---------------------------------------------------------------------------
 def e_balanceada(raiz):
     def altura(no):
         if no is None:

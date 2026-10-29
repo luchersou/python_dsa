@@ -1,11 +1,23 @@
 # ---------------------------------------------------------------------------
-# 69. Binary Tree Level Order Traversal
-# Percorre a árvore nível por nível (BFS), usando uma fila.
-# Em cada volta do laço externo, processamos exatamente os nós do nível
-# atual (guardando quantos são antes de começar a esvaziar a fila).
-# Tempo: O(n)
-# Espaço: O(n) — no pior caso, o último nível pode ter até metade dos nós.
+# 102. Binary Tree Level Order Traversal
+# https://leetcode.com/problems/binary-tree-level-order-traversal/
+#
+# Problema: Dada a raiz de uma árvore binária, retorne os valores dos nós
+# percorridos nível por nível (da esquerda para a direita, nível a nível).
+#
+# Exemplo:
+#   Entrada: root = [3,9,20,null,null,15,7]
+#   Saída: [[3],[9,20],[15,7]]
+#
+# Abordagem: BFS com uma fila. Em cada volta do laço externo, processamos
+# exatamente os nós do nível atual (guardando quantos são antes de começar
+# a esvaziar a fila).
+#
+# Tempo: O(n)   (n = número de nós)
+# Espaço: O(n)   (no pior caso, o último nível tem até metade dos nós)
 # ---------------------------------------------------------------------------
+
+
 def travessia_em_nivel(raiz):
     if raiz is None:
         return []

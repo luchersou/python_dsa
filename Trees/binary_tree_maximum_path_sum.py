@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 124. Binary Tree Maximum Path Sum
+# https://leetcode.com/problems/binary-tree-maximum-path-sum/
+#
+# Problema: Um caminho é uma sequência de nós conectados em que cada nó
+# aparece no máximo uma vez (não precisa passar pela raiz). Dada a raiz,
+# retorne a maior soma de caminho possível (caminho não vazio).
+#
+# Exemplo:
+#   Entrada: root = [1,2,3]
+#   Saída: 6
+#   Explicação: O caminho ótimo é 2 -> 1 -> 3, com soma 2 + 1 + 3 = 6.
+#
+# Abordagem: DFS pós-ordem. Para cada nó, (1) a soma do caminho que o usa
+# como "topo" (valor + ganho esquerdo + ganho direito) atualiza a resposta;
+# (2) a função retorna ao pai o melhor ganho seguindo só UM lado (senão o
+# caminho se bifurcaria). Ganhos negativos são trocados por 0 (ignorados).
+#
+# Tempo: O(n)   (n = número de nós)
+# Espaço: O(h)   (h = altura da árvore, pilha de recursão)
+# ---------------------------------------------------------------------------
+
+
 class No:
     """Nó de uma árvore binária."""
  
@@ -7,24 +30,6 @@ class No:
         self.direita = direita
  
  
-# ---------------------------------------------------------------------------
-# 75. Binary Tree Maximum Path Sum
-# Um caminho pode começar e terminar em qualquer nó, mas não pode "se
-# bifurcar" duas vezes: ele sobe de um lado, passa por um nó "topo" e
-# desce do outro.
-#
-# Para cada nó, calculamos duas coisas diferentes:
-#   1. A melhor soma de um caminho que PASSA por este nó como topo
-#      (usa os dois lados) -> serve para atualizar a resposta final.
-#   2. O melhor "ganho" que este nó pode oferecer ao pai (só pode
-#      continuar por UM lado, senão o caminho se bifurca) -> é o que
-#      a função retorna.
-#
-# Se o ganho de um lado for negativo, ignoramos esse lado (usamos 0),
-# porque é melhor não incluí-lo no caminho.
-# Tempo: O(n)
-# Espaço: O(h)
-# ---------------------------------------------------------------------------
 def soma_maxima_do_caminho(raiz):
     maior_soma = float("-inf")
  

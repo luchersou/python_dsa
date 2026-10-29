@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 572. Subtree of Another Tree
+# https://leetcode.com/problems/subtree-of-another-tree/
+#
+# Problema: Dadas as raízes de duas árvores binárias root e subRoot, retorne
+# true se existe uma subárvore de root com a mesma estrutura e os mesmos
+# valores de subRoot (a própria root também conta como subárvore).
+#
+# Exemplo:
+#   Entrada: root = [3,4,5,1,2], subRoot = [4,1,2]
+#   Saída: true
+#
+# Abordagem: Para cada nó de raiz, verificamos se a árvore a partir dele é
+# exatamente igual a sub_raiz (usando sao_iguais, do exercício 100).
+#
+# Tempo: O(n * m)   (n = nós de raiz, m = nós de sub_raiz; para cada nó de
+#        raiz podemos comparar com os m nós de sub_raiz)
+# Espaço: O(h)   (h = altura de raiz, pilha de recursão)
+# ---------------------------------------------------------------------------
+
+
 class No:
     """Nó de uma árvore binária."""
  
@@ -7,14 +28,6 @@ class No:
         self.direita = direita
 
 
-# ---------------------------------------------------------------------------
-# 67. Subtree of Another Tree
-# sub_raiz é subárvore de raiz se existir algum nó em raiz a partir do qual
-# a árvore é exatamente igual (usa sao_iguais) a sub_raiz.
-# Tempo: O(n * m) — no pior caso, para cada um dos n nós de raiz,
-#        comparamos com os m nós de sub_raiz.
-# Espaço: O(h)
-# ---------------------------------------------------------------------------
 def e_subarvore(raiz, sub_raiz):
     if sub_raiz is None:
         return True

@@ -1,3 +1,29 @@
+# ---------------------------------------------------------------------------
+# 199. Binary Tree Right Side View
+# https://leetcode.com/problems/binary-tree-right-side-view/
+#
+# Problema: Dada a raiz de uma árvore binária, imagine-se olhando pelo lado
+# direito dela: retorne os valores dos nós visíveis, de cima para baixo
+# (em cada nível, só o nó mais à direita).
+#
+# Exemplo:
+#   Entrada: root = [1,2,3,null,5,null,4]
+#   Saída: [1,3,4]
+#         1            visão pela direita: [1, 3, 4]
+#        / \
+#       2   3
+#        \   \
+#         5   4
+#
+# Abordagem: Percurso por níveis (BFS) com uma fila, como no exercício 102.
+# Em cada nível, o último nó que sai da fila é o mais à direita, e é ele que
+# entra no resultado.
+#
+# Tempo: O(n)   (n = número de nós; cada nó é visitado uma vez)
+# Espaço: O(n)   (no pior caso, a fila guarda um nível inteiro)
+# ---------------------------------------------------------------------------
+
+
 from collections import deque
  
  
@@ -10,24 +36,6 @@ class No:
         self.direita = direita
  
  
-# ---------------------------------------------------------------------------
-# Binary Tree Right Side View
-# Imagine olhar a árvore pelo lado direito: em cada nível, só enxergamos o
-# nó mais à direita (os outros ficam escondidos atrás dele).
-#
-# Ideia: é o mesmo percurso por níveis (BFS) do exercício 69. Em cada
-# nível, o último nó que sai da fila é o mais à direita, e é ele que
-# entra no resultado.
-#
-# Exemplo:      1            visão pela direita: [1, 3, 4]
-#              / \
-#             2   3
-#              \   \
-#               5   4
-#
-# Tempo: O(n) — visita cada nó uma vez.
-# Espaço: O(n) — no pior caso, a fila guarda um nível inteiro.
-# ---------------------------------------------------------------------------
 def visao_lado_direito(raiz):
     if raiz is None:
         return []

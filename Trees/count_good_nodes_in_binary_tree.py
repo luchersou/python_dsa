@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 1448. Count Good Nodes in Binary Tree
+# https://leetcode.com/problems/count-good-nodes-in-binary-tree/
+#
+# Problema: Um nó X é "bom" se no caminho da raiz até X não há nenhum nó com
+# valor maior que o de X. Dada a raiz de uma árvore binária, retorne a
+# quantidade de nós bons.
+#
+# Exemplo:
+#   Entrada: root = [3,1,4,3,null,1,5]
+#   Saída: 4
+#   Explicação: A raiz (3) é sempre boa. O nó 4 -> (3,4), o nó 5 -> (3,4,5)
+#   e o nó 3 -> (3,1,3) também são o maior valor em seus caminhos.
+#
+# Abordagem: DFS descendo pela árvore e carregando o maior valor visto no
+# caminho (maior_ate_aqui). Se o valor do nó >= maior_ate_aqui, ele é bom;
+# atualizamos o máximo e somamos os bons das subárvores esquerda e direita.
+#
+# Tempo: O(n)   (n = número de nós; cada nó é visitado uma vez)
+# Espaço: O(h)   (h = altura da árvore, pilha de recursão)
+# ---------------------------------------------------------------------------
+
+
 class No:
     """Nó de uma árvore binária."""
  
@@ -7,23 +30,6 @@ class No:
         self.direita = direita
  
  
-# ---------------------------------------------------------------------------
-# Count Good Nodes in Binary Tree
-# Um nó é "bom" se nenhum nó no caminho da raiz até ele tem valor maior
-# que o dele. Ou seja: o valor dele é maior ou igual ao maior valor visto
-# até ali.
-#
-# Ideia: descer pela árvore carregando o maior valor encontrado no caminho
-# (maior_ate_aqui). Em cada nó:
-#   1. Se o valor dele >= maior_ate_aqui, ele é bom (conta 1).
-#   2. Atualiza o maior valor do caminho.
-#   3. Soma os bons nós das subárvores esquerda e direita, passando o
-#      maior valor atualizado para baixo.
-#
-# A raiz sempre é boa, pois não há ninguém acima dela.
-# Tempo: O(n) — visita cada nó uma vez.
-# Espaço: O(h) — pilha de recursão com a altura da árvore.
-# ---------------------------------------------------------------------------
 def contar_nos_bons(raiz):
     def contar(no, maior_ate_aqui):
         if no is None:

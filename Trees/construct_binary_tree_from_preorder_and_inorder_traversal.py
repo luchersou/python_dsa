@@ -1,17 +1,24 @@
 # ---------------------------------------------------------------------------
-# 74. Construct Binary Tree from Preorder and Inorder Traversal
-# Ideia central:
-# - O primeiro valor da pré-ordem é sempre a raiz da (sub)árvore atual.
-# - Achando esse valor na in-ordem, tudo que está à esquerda dele na
-#   in-ordem pertence à subárvore esquerda, e tudo à direita pertence à
-#   subárvore direita.
-# - Repetimos isso recursivamente, "fatiando" as duas listas.
+# 105. Construct Binary Tree from Preorder and Inorder Traversal
+# https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
 #
-# Pré-processamos um dicionário (valor -> índice na in-ordem) para não
-# precisar procurar o índice com uma busca linear a cada chamada.
-# Tempo: O(n)
-# Espaço: O(n)
+# Problema: Dados os arrays preorder (pré-ordem) e inorder (in-ordem) de uma
+# mesma árvore binária (com valores únicos), construa e retorne a árvore.
+#
+# Exemplo:
+#   Entrada: preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]
+#   Saída: [3,9,20,null,null,15,7]
+#
+# Abordagem: O próximo valor da pré-ordem é sempre a raiz da (sub)árvore
+# atual. Achando-o na in-ordem, o que está à esquerda pertence à subárvore
+# esquerda e o que está à direita, à direita; repetimos recursivamente. Um
+# dicionário (valor -> índice na in-ordem) evita busca linear a cada chamada.
+#
+# Tempo: O(n)   (n = número de nós)
+# Espaço: O(n)   (dicionário + pilha de recursão O(h))
 # ---------------------------------------------------------------------------
+
+
 def construir_arvore(preordem, inordem):
     indice_na_inordem = {valor: indice for indice, valor in enumerate(inordem)}
     ponteiro_preordem = 0
