@@ -1,12 +1,23 @@
 # ---------------------------------------------------------------------------
 # 54. Spiral Matrix
-# Mantemos quatro limites (topo, base, esquerda, direita) e percorremos a
-# borda: direita, baixo, esquerda, cima. A cada volta, fechamos os limites.
-# As checagens no meio evitam repetir elementos quando sobra só uma linha
-# ou uma coluna.
+# https://leetcode.com/problems/spiral-matrix/
+#
+# Problema: dada uma matriz m x n, retornar todos os seus elementos em ordem
+# espiral (sentido horário, começando do canto superior esquerdo).
+#
+# Exemplo:
+#   Entrada: matrix = [[1,2,3],[4,5,6],[7,8,9]]
+#   Saída: [1,2,3,6,9,8,7,4,5]
+#
+# Abordagem: mantemos quatro limites (topo, base, esquerda, direita) e
+# percorremos a borda: direita, baixo, esquerda, cima. A cada volta, fechamos
+# os limites. As checagens no meio evitam repetir elementos quando sobra só
+# uma linha ou uma coluna.
+#
 # Tempo: O(m * n)
 # Espaço: O(1) além do resultado
 # ---------------------------------------------------------------------------
+
 class Solucao:
     def spiralOrder(self, matrix: list[list[int]]) -> list[int]:
         resultado = []
