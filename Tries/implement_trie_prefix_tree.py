@@ -1,3 +1,27 @@
+# -----------------------------------------------------------------------------
+# 208. Implement Trie (Prefix Tree)
+# https://leetcode.com/problems/implement-trie-prefix-tree/
+#
+# Problema: Implementar uma trie (árvore de prefixos) com as operações
+# insert(palavra), search(palavra) -> bool (a palavra foi inserida?) e
+# startsWith(prefixo) -> bool (alguma palavra inserida começa com o prefixo?).
+#
+# Exemplo:
+#   Entrada: ["Trie", "insert", "search", "search", "startsWith", "insert",
+#             "search"]
+#            [[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]]
+#   Saída: [null, null, true, false, true, null, true]
+#   Explicação: insere "apple"; search("apple") = true; search("app") = false;
+#               startsWith("app") = true; insere "app"; search("app") = true
+#
+# Abordagem: Cada nó guarda um dicionário caractere -> filho e um flag de fim
+# de palavra. Inserir cria os nós do caminho; buscar e comeca_com percorrem o
+# caminho (_percorrer_ate) e diferem só na checagem do flag no nó final.
+#
+# Tempo: O(L) por inserir/buscar/comeca_com   (L = tamanho da palavra/prefixo)
+# Espaço: O(T) para a trie   (T = total de caracteres inseridos)
+# -----------------------------------------------------------------------------
+
 class NoDaTrie:
     def __init__(self):
         self.filhos = {}  # dicionário: caractere -> NoDaTrie

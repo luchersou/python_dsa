@@ -1,3 +1,30 @@
+# -----------------------------------------------------------------------------
+# 211. Design Add and Search Words Data Structure
+# https://leetcode.com/problems/design-add-and-search-words-data-structure/
+#
+# Problema: Projetar uma estrutura que suporte addWord(palavra) e
+# search(palavra) -> bool, onde a busca pode conter '.', que casa com
+# qualquer letra.
+#
+# Exemplo:
+#   Entrada: ["WordDictionary", "addWord", "addWord", "addWord", "search",
+#             "search", "search", "search"]
+#            [[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"],
+#             ["b.."]]
+#   Saída: [null, null, null, null, false, true, true, true]
+#   Explicação: search("pad") = false; search("bad") = true;
+#               search(".ad") = true; search("b..") = true
+#
+# Abordagem: Trie com dicionário de filhos por nó. adicionar_palavra insere
+# normalmente; buscar percorre a trie e, ao encontrar '.', tenta recursivamente
+# todos os filhos com o restante da palavra (backtracking).
+#
+# Tempo: O(L) por adicionar_palavra; buscar O(L) sem curingas e, no pior caso,
+#        O(26^d * L) com d curingas   (L = tamanho da palavra)
+# Espaço: O(T) para a trie + O(L) de recursão/fatias na busca
+#         (T = total de caracteres inseridos)
+# -----------------------------------------------------------------------------
+
 class NoDaTrie:
     def __init__(self):
         self.filhos = {}

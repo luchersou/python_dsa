@@ -1,3 +1,26 @@
+# -----------------------------------------------------------------------------
+# 212. Word Search II
+# https://leetcode.com/problems/word-search-ii/
+#
+# Problema: Dado um tabuleiro m x n de letras e uma lista de palavras, retornar
+# todas as palavras que podem ser formadas por células adjacentes
+# (horizontal/vertical), sem reutilizar a mesma célula numa palavra.
+#
+# Exemplo:
+#   Entrada: board = [["o","a","a","n"],["e","t","a","e"],["i","h","k","r"],
+#                     ["i","f","l","v"]], words = ["oath","pea","eat","rain"]
+#   Saída: ["eat","oath"]
+#
+# Abordagem: Monta uma trie com todas as palavras (o nó final guarda a palavra)
+# e faz DFS com backtracking a partir de cada célula, avançando na trie junto
+# com o caminho e podando quando a letra não continua nenhum prefixo. Células
+# visitadas são marcadas com '#' e restauradas na volta.
+#
+# Tempo: O(S + m * n * 4 * 3^(L-1))
+#        (S = total de caracteres das palavras, L = tamanho da maior palavra)
+# Espaço: O(S) para a trie + O(L) de recursão
+# -----------------------------------------------------------------------------
+
 class NoDaTrie:
     def __init__(self):
         self.filhos = {}
