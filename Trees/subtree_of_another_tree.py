@@ -28,6 +28,23 @@ class No:
         self.direita = direita
 
 
+def sao_iguais(raiz1, raiz2):
+    """Mesma função do 100. Same Tree: compara estrutura e valores."""
+    if raiz1 is None and raiz2 is None:
+        return True
+
+    if raiz1 is None or raiz2 is None:
+        return False
+
+    if raiz1.valor != raiz2.valor:
+        return False
+
+    return (
+        sao_iguais(raiz1.esquerda, raiz2.esquerda)
+        and sao_iguais(raiz1.direita, raiz2.direita)
+    )
+
+
 def e_subarvore(raiz, sub_raiz):
     if sub_raiz is None:
         return True

@@ -17,6 +17,17 @@
 # Espaço: O(n)   (no pior caso, o último nível tem até metade dos nós)
 # ---------------------------------------------------------------------------
 
+from collections import deque
+
+
+class No:
+    """Nó de uma árvore binária."""
+
+    def __init__(self, valor=0, esquerda=None, direita=None):
+        self.valor = valor
+        self.esquerda = esquerda
+        self.direita = direita
+
 
 def travessia_em_nivel(raiz):
     if raiz is None:

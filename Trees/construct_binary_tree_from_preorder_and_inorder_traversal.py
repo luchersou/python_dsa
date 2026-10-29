@@ -18,6 +18,14 @@
 # Espaço: O(n)   (dicionário + pilha de recursão O(h))
 # ---------------------------------------------------------------------------
 
+class No:
+    """Nó de uma árvore binária."""
+
+    def __init__(self, valor=0, esquerda=None, direita=None):
+        self.valor = valor
+        self.esquerda = esquerda
+        self.direita = direita
+
 
 def construir_arvore(preordem, inordem):
     indice_na_inordem = {valor: indice for indice, valor in enumerate(inordem)}
