@@ -14,8 +14,13 @@
 # concatena à combinação parcial e desce para o próximo dígito. Quando o
 # tamanho da combinação iguala o da entrada, salva o resultado.
 #
+# Versão otimizada (combinacoes_de_letras_otimizada): monta a combinação numa
+# única lista de letras (append/pop) e só gera a string com join ao salvar,
+# sem criar uma string nova em cada nível da recursão.
+#
 # Tempo: O(n * 4^n)   (n = qtd. de dígitos; até 4 letras por dígito)
-# Espaço: O(n^2) (n frames com strings de até n chars; sem contar a saída)
+# Espaço: combinacoes_de_letras: O(n^2) (n frames com strings de até n
+#         chars); combinacoes_de_letras_otimizada: O(n) (sem contar a saída)
 # ---------------------------------------------------------------------------
 def combinacoes_de_letras(digitos: str) -> list[str]:
     if not digitos:
@@ -41,4 +46,31 @@ def combinacoes_de_letras(digitos: str) -> list[str]:
             backtrack(indice_digito + 1, combinacao_atual + letra)
 
     backtrack(0, "")
+    return resultado
+
+
+def combinacoes_de_letras_otimizada(digitos: str) -> list[str]:
+    if not digitos:
+        return []
+
+    mapa_digito_para_letras = {
+        "2": "abc", "3": "def", "4": "ghi", "5": "jkl",
+        "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz",
+    }
+
+    resultado = []
+    letras_atuais = []  # combinação parcial compartilhada por toda a recursão
+
+    def backtrack(indice_digito: int):
+        # Já formamos uma combinação do tamanho da entrada -> gera a string
+        if indice_digito == len(digitos):
+            resultado.append("".join(letras_atuais))
+            return
+
+        for letra in mapa_digito_para_letras[digitos[indice_digito]]:
+            letras_atuais.append(letra)  # escolhe
+            backtrack(indice_digito + 1)  # explora
+            letras_atuais.pop()  # desfaz a escolha
+
+    backtrack(0)
     return resultado
