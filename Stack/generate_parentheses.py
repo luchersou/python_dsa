@@ -1,3 +1,22 @@
+# ---------------------------------------------------------------------------
+# 22. Generate Parentheses
+# https://leetcode.com/problems/generate-parentheses/
+#
+# Problema: dado n pares de parênteses, gerar todas as combinações de
+# parênteses bem formados.
+#
+# Exemplo:
+#   Entrada: n = 3
+#   Saída: ["((()))","(()())","(())()","()(())","()()()"]
+#
+# Abordagem: backtracking construindo a string; adiciona '(' enquanto houver
+# abertos disponíveis e ')' enquanto houver mais abertos que fechados.
+#
+# Tempo: O(4^n / sqrt(n) * n)   (número de Catalan de combinações, cada uma
+#        construída por concatenação de string)
+# Espaço: O(n) para a recursão (sem contar a saída)
+# ---------------------------------------------------------------------------
+
 def generate_parenthesis(n):
     resultado = []
 

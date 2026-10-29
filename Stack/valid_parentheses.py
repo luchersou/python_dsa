@@ -1,3 +1,22 @@
+# ---------------------------------------------------------------------------
+# 20. Valid Parentheses
+# https://leetcode.com/problems/valid-parentheses/
+#
+# Problema: dada uma string s com apenas '(', ')', '{', '}', '[' e ']',
+# determinar se ela é válida: cada abertura é fechada pelo mesmo tipo e na
+# ordem correta.
+#
+# Exemplo:
+#   Entrada: s = "()"
+#   Saída: true
+#
+# Abordagem: pilha de aberturas; cada fechamento deve corresponder ao topo
+# da pilha. A string é válida se a pilha terminar vazia.
+#
+# Tempo: O(n)
+# Espaço: O(n)
+# ---------------------------------------------------------------------------
+
 def is_valid(s):
     pilha = []
     pares_correspondentes = {

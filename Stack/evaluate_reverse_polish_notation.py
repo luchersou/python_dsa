@@ -1,3 +1,22 @@
+# ---------------------------------------------------------------------------
+# 150. Evaluate Reverse Polish Notation
+# https://leetcode.com/problems/evaluate-reverse-polish-notation/
+#
+# Problema: avaliar uma expressão aritmética em notação polonesa reversa
+# (tokens com +, -, *, / e inteiros). A divisão trunca em direção a zero.
+#
+# Exemplo:
+#   Entrada: tokens = ["2","1","+","3","*"]
+#   Saída: 9
+#   Explicação: ((2 + 1) * 3) = 9
+#
+# Abordagem: pilha de números; ao encontrar um operador, desempilha os dois
+# últimos operandos, aplica a operação e empilha o resultado.
+#
+# Tempo: O(n)
+# Espaço: O(n)
+# ---------------------------------------------------------------------------
+
 def eval_rpn(tokens):
     pilha = []
     operadores = {'+', '-', '*', '/'}
