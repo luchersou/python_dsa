@@ -1,10 +1,21 @@
 # ---------------------------------------------------------------------------
 # 4. Median of Two Sorted Arrays
-# Fazemos busca binária no MENOR array para escolher quantos elementos dele
-# ficam na metade esquerda. O resto da metade esquerda vem do outro array.
-# A partição está correta quando todo elemento da esquerda é <= todo
+# https://leetcode.com/problems/median-of-two-sorted-arrays/
+#
+# Problema: Dados dois arrays ordenados nums1 (tamanho m) e nums2 (tamanho
+# n), retornar a mediana dos dois arrays combinados em O(log(m + n)).
+#
+# Exemplo:
+#   Entrada: nums1 = [1,3], nums2 = [2]
+#   Saída: 2.00000
+#   Explicação: array combinado = [1,2,3] e a mediana é 2.
+#
+# Abordagem: Busca binária no MENOR array para escolher quantos elementos
+# dele ficam na metade esquerda; o resto da metade esquerda vem do outro
+# array. A partição está correta quando todo elemento da esquerda é <= todo
 # elemento da direita, ou seja:
 #   maior_esquerda_a <= menor_direita_b  e  maior_esquerda_b <= menor_direita_a
+#
 # Tempo: O(log(min(m, n)))
 # Espaço: O(1)
 # ---------------------------------------------------------------------------

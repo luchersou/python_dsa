@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 981. Time Based Key-Value Store
+# https://leetcode.com/problems/time-based-key-value-store/
+#
+# Problema: Projetar uma estrutura chave-valor que guarda vários valores para
+# a mesma chave em timestamps diferentes. get(key, timestamp) retorna o valor
+# com o maior timestamp_prev <= timestamp, ou "" se não houver. Os timestamps
+# de set são estritamente crescentes.
+#
+# Exemplo:
+#   Entrada: ["TimeMap", "set", "get", "get", "set", "get", "get"]
+#            [[], ["foo", "bar", 1], ["foo", 1], ["foo", 3],
+#             ["foo", "bar2", 4], ["foo", 4], ["foo", 5]]
+#   Saída: [null, null, "bar", "bar", null, "bar2", "bar2"]
+#
+# Abordagem: Para cada chave guarda uma lista de (timestamp, valor), que já
+# fica ordenada pois os timestamps chegam crescentes. No get, monta a lista
+# de timestamps e usa bisect_right para achar a última entrada <= timestamp.
+#
+# Tempo: O(1) por set; O(n) por get   (n = entradas da chave; a lista de
+#        timestamps é reconstruída a cada get, a busca em si é O(log n))
+# Espaço: O(N)   (N = total de chamadas a set)
+# ---------------------------------------------------------------------------
 from collections import defaultdict
 from bisect import bisect_right
 
