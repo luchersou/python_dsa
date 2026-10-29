@@ -1,3 +1,25 @@
+# ---------------------------------------------------------------------------
+# 130. Surrounded Regions
+# https://leetcode.com/problems/surrounded-regions/
+#
+# Problema: Dada uma matriz m x n de "X" e "O", capturar (trocar por "X")
+# todas as regiões de "O" totalmente cercadas por "X", ou seja, que não
+# tocam a borda. A modificação é feita no próprio board.
+#
+# Exemplo:
+#   Entrada: board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],
+#                     ["X","O","X","X"]]
+#   Saída: [["X","X","X","X"],["X","X","X","X"],["X","X","X","X"],
+#           ["X","O","X","X"]]
+#   Explicação: A região de baixo não é capturada porque está na borda do
+#   board e não pode ser cercada.
+#
+# Abordagem: DFS recursiva a partir de cada "O" da borda, marcando como "S"
+# (seguro). Depois, os "O" restantes viram "X" e os "S" voltam a ser "O".
+#
+# Tempo: O(m * n)
+# Espaço: O(m * n)   (pilha de recursão no pior caso)
+# ---------------------------------------------------------------------------
 class Solucao:
     def solve(self, board: list[list[str]]) -> None:
         linhas = len(board)

@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 200. Number of Islands
+# https://leetcode.com/problems/number-of-islands/
+#
+# Problema: Dada uma matriz m x n de "1" (terra) e "0" (água), retornar o
+# número de ilhas. Uma ilha é formada por terras conectadas na horizontal ou
+# vertical e é cercada por água.
+#
+# Exemplo:
+#   Entrada: grid = [["1","1","1","1","0"],
+#                    ["1","1","0","1","0"],
+#                    ["1","1","0","0","0"],
+#                    ["0","0","0","0","0"]]
+#   Saída: 1
+#
+# Abordagem: Percorre o grid; ao achar terra não visitada, conta uma ilha e
+# explora toda ela com DFS iterativa (pilha), marcando as células num set.
+#
+# Tempo: O(m * n)
+# Espaço: O(m * n)   (set de visitados + pilha)
+# ---------------------------------------------------------------------------
 class Solucao:
     def numIslands(self, grid: list[list[str]]) -> int:
         linhas = len(grid)

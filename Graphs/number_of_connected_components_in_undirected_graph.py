@@ -1,3 +1,20 @@
+# ---------------------------------------------------------------------------
+# 323. Number of Connected Components in an Undirected Graph (Premium)
+# https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/
+#
+# Problema: Dados n nós (0 a n - 1) e uma lista de arestas não direcionadas,
+# retornar o número de componentes conexos do grafo.
+#
+# Exemplo:
+#   Entrada: n = 5, edges = [[0,1],[1,2],[3,4]]
+#   Saída: 2
+#
+# Abordagem: Monta a lista de adjacência e, para cada nó ainda não visitado,
+# conta um novo componente e o percorre inteiro com DFS iterativa (pilha).
+#
+# Tempo: O(n + e)   (e = quantidade de arestas)
+# Espaço: O(n + e)
+# ---------------------------------------------------------------------------
 class Solucao:
     def countComponents(self, n: int, edges: list[list[int]]) -> int:
         vizinhos = {no: [] for no in range(n)}

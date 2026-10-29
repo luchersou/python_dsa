@@ -1,3 +1,23 @@
+# ---------------------------------------------------------------------------
+# 269. Alien Dictionary (Premium)
+# https://leetcode.com/problems/alien-dictionary/
+#
+# Problema: Dada uma lista de palavras de um idioma alienígena, ordenadas
+# lexicograficamente segundo uma ordem de letras desconhecida, retornar uma
+# ordem válida das letras. Se não existir ordem válida, retornar "".
+#
+# Exemplo:
+#   Entrada: words = ["wrt","wrf","er","ett","rftt"]
+#   Saída: "wertf"
+#
+# Abordagem: Compara palavras vizinhas para extrair arestas (a primeira letra
+# diferente define a ordem) e detecta o caso inválido de prefixo. Depois faz
+# ordenação topológica (Kahn, BFS por grau de entrada); se sobrar letra, há
+# ciclo.
+#
+# Tempo: O(C)   (C = total de caracteres em todas as palavras)
+# Espaço: O(U + E)   (U = letras distintas, E = arestas, E <= min(U², n))
+# ---------------------------------------------------------------------------
 from collections import deque
 
 

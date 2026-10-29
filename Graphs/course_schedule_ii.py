@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 210. Course Schedule II
+# https://leetcode.com/problems/course-schedule-ii/
+#
+# Problema: Há numCourses matérias e uma lista de pré-requisitos [a, b] (para
+# cursar a, é preciso cursar b antes). Retornar uma ordem válida para cursar
+# todas as matérias, ou [] se for impossível.
+#
+# Exemplo:
+#   Entrada: numCourses = 2, prerequisites = [[1,0]]
+#   Saída: [0,1]
+#   Explicação: Há 2 matérias. Para cursar a 1 é preciso ter concluído a 0,
+#   então a ordem correta é [0,1].
+#
+# Abordagem: Ordenação topológica de Kahn: conta os pré-requisitos pendentes
+# de cada matéria, começa pelas que não têm nenhum e vai liberando as
+# dependentes. Se nem todas entrarem na ordem, há ciclo.
+#
+# Tempo: O(V + E)   (V = numCourses, E = len(prerequisites))
+# Espaço: O(V + E)
+# ---------------------------------------------------------------------------
 from collections import deque
 
 

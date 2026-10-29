@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 417. Pacific Atlantic Water Flow
+# https://leetcode.com/problems/pacific-atlantic-water-flow/
+#
+# Problema: Dada uma matriz de alturas m x n, o Pacífico toca as bordas de
+# cima e da esquerda e o Atlântico as de baixo e da direita. A água escorre
+# para vizinhos de altura menor ou igual. Retornar as células de onde a água
+# alcança os dois oceanos.
+#
+# Exemplo:
+#   Entrada: heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],
+#                       [5,1,1,2,4]]
+#   Saída: [[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]
+#   Explicação: A água de cada uma dessas células consegue chegar tanto ao
+#   Pacífico quanto ao Atlântico.
+#
+# Abordagem: Faz o caminho inverso: DFS recursiva a partir das bordas de cada
+# oceano, subindo só para vizinhos de altura maior ou igual. A resposta é a
+# interseção dos dois conjuntos de células alcançadas.
+#
+# Tempo: O(m * n)
+# Espaço: O(m * n)   (conjuntos + pilha de recursão)
+# ---------------------------------------------------------------------------
 class Solucao:
     def pacificAtlantic(self, heights: list[list[int]]) -> list[list[int]]:
         linhas = len(heights)

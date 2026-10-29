@@ -1,3 +1,23 @@
+# ---------------------------------------------------------------------------
+# 994. Rotting Oranges
+# https://leetcode.com/problems/rotting-oranges/
+#
+# Problema: Num grid m x n, 0 = vazio, 1 = laranja fresca e 2 = laranja
+# podre. A cada minuto, laranjas frescas vizinhas (4 direções) de uma podre
+# apodrecem. Retornar o mínimo de minutos até não haver laranja fresca, ou -1
+# se for impossível.
+#
+# Exemplo:
+#   Entrada: grid = [[2,1,1],[1,1,0],[0,1,1]]
+#   Saída: 4
+#
+# Abordagem: BFS multi-origem: coloca todas as podres na fila e processa um
+# nível (minuto) por vez, apodrecendo os vizinhos frescos no próprio grid.
+# Ao final, se sobrou laranja fresca, retorna -1.
+#
+# Tempo: O(m * n)
+# Espaço: O(m * n)   (fila)
+# ---------------------------------------------------------------------------
 from collections import deque
 
 
