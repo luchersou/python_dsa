@@ -1,3 +1,22 @@
+# -----------------------------------------------------------------------------
+# 34. Find First and Last Position of Element in Sorted Array
+# https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/
+#
+# Problema: Dado um array ordenado nums e um target, retornar a primeira e a
+# última posição de target. Se não existir, retornar [-1, -1]. Deve rodar em
+# O(log n).
+#
+# Exemplo:
+#   Entrada: nums = [5,7,7,8,8,10], target = 8
+#   Saída: [3,4]
+#
+# Abordagem: Duas buscas binárias: ao achar target, guarda o índice e continua
+# procurando à esquerda (primeira ocorrência) ou à direita (última ocorrência).
+#
+# Tempo: O(log n)
+# Espaço: O(1)
+# -----------------------------------------------------------------------------
+
 def search_range(nums: list[int], target: int) -> list[int]:
     primeira = encontrar_borda(nums, target, buscar_primeira=True)
     

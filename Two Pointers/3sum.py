@@ -1,3 +1,24 @@
+# -----------------------------------------------------------------------------
+# 15. 3Sum
+# https://leetcode.com/problems/3sum/
+#
+# Problema: Dado um array nums, retornar todos os trios distintos
+# [nums[i], nums[j], nums[k]] com i, j, k diferentes e soma igual a 0.
+#
+# Exemplo:
+#   Entrada: nums = [-1,0,1,2,-1,-4]
+#   Saída: [[-1,-1,2],[-1,0,1]]
+#   Explicação: Os trios distintos com soma 0 são [-1,0,1] e [-1,-1,2];
+#               a ordem da saída e dos trios não importa.
+#
+# Abordagem: Ordena o array e fixa cada elemento como âncora (pulando âncoras
+# repetidas); para o restante usa dois ponteiros (esquerda/direita) que se
+# aproximam conforme a soma, pulando duplicatas após achar um trio.
+#
+# Tempo: O(n^2)
+# Espaço: O(n) da ordenação (Timsort), sem contar a saída
+# -----------------------------------------------------------------------------
+
 def three_sum(nums: list[int]) -> list[list[int]]:
     nums.sort()
     resultado = []
