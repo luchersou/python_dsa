@@ -1,10 +1,22 @@
 # ---------------------------------------------------------------------------
 # 97. Interleaving String
-# tabela[i][j] = True se s3[:i+j] pode ser formada intercalando s1[:i]
-# e s2[:j]. O próximo caractere de s3 vem de s1 ou de s2:
+# https://leetcode.com/problems/interleaving-string/
+#
+# Problema: dadas s1, s2 e s3, verificar se s3 pode ser formada intercalando
+# s1 e s2 (mantendo a ordem relativa dos caracteres de cada uma).
+#
+# Exemplo:
+#   Entrada: s1 = "aabcc", s2 = "dbbca", s3 = "aadbbcbcac"
+#   Saída: true
+#   Explicação: s1 = "aa" + "bc" + "c" e s2 = "dbbc" + "a"; intercalando:
+#               "aa" + "dbbc" + "bc" + "a" + "c" = "aadbbcbcac".
+#
+# Abordagem: tabela[i][j] = True se s3[:i+j] pode ser formada intercalando
+# s1[:i] e s2[:j]. O próximo caractere de s3 vem de s1 ou de s2:
 # - de s1: tabela[i-1][j] e s1[i-1] == s3[i+j-1]
 # - de s2: tabela[i][j-1] e s2[j-1] == s3[i+j-1]
-# Tempo: O(m * n)
+#
+# Tempo: O(m * n)   (m = len(s1), n = len(s2))
 # Espaço: O(m * n)
 # ---------------------------------------------------------------------------
 class Solucao:

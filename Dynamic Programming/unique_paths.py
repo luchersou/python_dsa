@@ -1,9 +1,20 @@
 # ---------------------------------------------------------------------------
 # 62. Unique Paths
-# Só podemos andar para a direita ou para baixo, então:
-# caminhos(linha, coluna) = caminhos(linha-1, coluna) + caminhos(linha, coluna-1).
-# Basta guardar uma linha da tabela: caminhos_da_linha[coluna] já tem o
-# valor "de cima" e caminhos_da_linha[coluna-1] tem o valor "da esquerda".
+# https://leetcode.com/problems/unique-paths/
+#
+# Problema: um robô está no canto superior esquerdo de uma grade m x n e só
+# pode andar para a direita ou para baixo. Quantos caminhos distintos levam
+# ao canto inferior direito?
+#
+# Exemplo:
+#   Entrada: m = 3, n = 7
+#   Saída: 28
+#
+# Abordagem: caminhos(linha, coluna) = caminhos(linha-1, coluna) +
+# caminhos(linha, coluna-1). Basta guardar uma linha da tabela:
+# caminhos_da_linha[coluna] já tem o valor "de cima" e
+# caminhos_da_linha[coluna-1] tem o valor "da esquerda".
+#
 # Tempo: O(m * n)
 # Espaço: O(n)
 # ---------------------------------------------------------------------------

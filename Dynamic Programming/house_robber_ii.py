@@ -1,8 +1,20 @@
 # ---------------------------------------------------------------------------
 # 213. House Robber II
-# As casas estão em círculo: a primeira e a última são vizinhas, então
-# nunca podemos roubar as duas. Resolvemos o House Robber normal duas
-# vezes (sem a última casa e sem a primeira) e pegamos o maior.
+# https://leetcode.com/problems/house-robber-ii/
+#
+# Problema: igual ao House Robber (não roubar casas adjacentes), mas as casas
+# estão em círculo: a primeira e a última são vizinhas.
+#
+# Exemplo:
+#   Entrada: nums = [2,3,2]
+#   Saída: 3
+#   Explicação: não dá para roubar a casa 1 (dinheiro = 2) e a casa 3
+#               (dinheiro = 2), pois são adjacentes.
+#
+# Abordagem: nunca podemos roubar a primeira e a última juntas. Resolvemos o
+# House Robber normal duas vezes (sem a última casa e sem a primeira) e
+# pegamos o maior.
+#
 # Tempo: O(n)
 # Espaço: O(n) por causa das fatias; O(1) se percorrer por índices
 # ---------------------------------------------------------------------------

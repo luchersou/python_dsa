@@ -1,10 +1,21 @@
 # ---------------------------------------------------------------------------
 # 5. Longest Palindromic Substring
-# Todo palíndromo tem um centro: um caractere (tamanho ímpar) ou o espaço
-# entre dois caracteres (tamanho par). Para cada centro, expandimos para
-# os lados enquanto as pontas forem iguais.
+# https://leetcode.com/problems/longest-palindromic-substring/
+#
+# Problema: dada uma string s, retornar a maior substring de s que é um
+# palíndromo.
+#
+# Exemplo:
+#   Entrada: s = "babad"
+#   Saída: "bab"
+#   Explicação: "aba" também é uma resposta válida.
+#
+# Abordagem: todo palíndromo tem um centro: um caractere (tamanho ímpar) ou o
+# espaço entre dois caracteres (tamanho par). Para cada centro, expandimos
+# para os lados enquanto as pontas forem iguais.
+#
 # Tempo: O(n²)
-# Espaço: O(1)
+# Espaço: O(1)   (sem contar a string retornada)
 # ---------------------------------------------------------------------------
 class Solucao:
     def longestPalindrome(self, s: str) -> str:

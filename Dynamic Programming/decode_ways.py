@@ -1,8 +1,20 @@
 # ---------------------------------------------------------------------------
 # 91. Decode Ways
-# formas(i) = número de formas de decodificar os i primeiros dígitos.
-# - Se o dígito i sozinho é válido (1-9), soma formas(i-1).
-# - Se os dígitos i-1 e i juntos formam 10-26, soma formas(i-2).
+# https://leetcode.com/problems/decode-ways/
+#
+# Problema: letras são codificadas como 'A' -> "1", ..., 'Z' -> "26". Dada
+# uma string s de dígitos, retornar de quantas formas ela pode ser
+# decodificada.
+#
+# Exemplo:
+#   Entrada: s = "12"
+#   Saída: 2
+#   Explicação: "12" pode ser decodificada como "AB" (1 2) ou "L" (12).
+#
+# Abordagem: formas(i) = número de formas de decodificar os i primeiros
+# dígitos. Se o dígito i sozinho é válido (1-9), soma formas(i-1); se os
+# dígitos i-1 e i juntos formam 10-26, soma formas(i-2).
+#
 # Tempo: O(n)
 # Espaço: O(1)
 # ---------------------------------------------------------------------------

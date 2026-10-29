@@ -1,7 +1,19 @@
 # ---------------------------------------------------------------------------
 # 647. Palindromic Substrings
-# Mesma ideia de expandir a partir do centro: cada expansão bem-sucedida
-# é um palíndromo novo, então apenas contamos.
+# https://leetcode.com/problems/palindromic-substrings/
+#
+# Problema: dada uma string s, retornar quantas substrings dela são
+# palíndromos (substrings em posições diferentes contam separadamente).
+#
+# Exemplo:
+#   Entrada: s = "abc"
+#   Saída: 3
+#   Explicação: três palíndromos: "a", "b", "c".
+#
+# Abordagem: expandir a partir de cada centro (um caractere ou o espaço entre
+# dois): cada expansão bem-sucedida é um palíndromo novo, então apenas
+# contamos.
+#
 # Tempo: O(n²)
 # Espaço: O(1)
 # ---------------------------------------------------------------------------

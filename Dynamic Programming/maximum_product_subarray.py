@@ -1,10 +1,21 @@
 # ---------------------------------------------------------------------------
 # 152. Maximum Product Subarray
-# Um número negativo transforma o menor produto no maior. Por isso
-# guardamos tanto o maior quanto o menor produto terminando na posição
+# https://leetcode.com/problems/maximum-product-subarray/
+#
+# Problema: dado um array de inteiros nums, encontrar o subarray contíguo
+# (não vazio) com o maior produto e retornar esse produto.
+#
+# Exemplo:
+#   Entrada: nums = [2,3,-2,4]
+#   Saída: 6
+#   Explicação: [2,3] tem o maior produto, 6.
+#
+# Abordagem: um número negativo transforma o menor produto no maior. Por
+# isso guardamos tanto o maior quanto o menor produto terminando na posição
 # atual.
+#
 # Tempo: O(n)
-# Espaço: O(1)
+# Espaço: O(n)   (a fatia nums[1:] cria uma cópia; o resto é O(1))
 # ---------------------------------------------------------------------------
 class Solucao:
     def maxProduct(self, nums: list[int]) -> int:

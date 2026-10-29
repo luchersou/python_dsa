@@ -1,9 +1,21 @@
 # ---------------------------------------------------------------------------
 # 322. Coin Change
-# menor_quantidade[valor] = menor número de moedas para formar "valor".
-# Para cada valor, testamos usar cada moeda como a última:
+# https://leetcode.com/problems/coin-change/
+#
+# Problema: dadas moedas de valores coins (quantidade ilimitada de cada) e um
+# valor amount, retornar o menor número de moedas que somam amount, ou -1 se
+# for impossível.
+#
+# Exemplo:
+#   Entrada: coins = [1,2,5], amount = 11
+#   Saída: 3
+#   Explicação: 11 = 5 + 5 + 1
+#
+# Abordagem: menor_quantidade[valor] = menor número de moedas para formar
+# "valor". Para cada valor, testamos usar cada moeda como a última:
 # menor_quantidade[valor] = 1 + menor_quantidade[valor - moeda].
-# Tempo: O(valor_alvo * m)   (m = quantidade de moedas)
+#
+# Tempo: O(valor_alvo * m)   (valor_alvo = amount, m = quantidade de moedas)
 # Espaço: O(valor_alvo)
 # ---------------------------------------------------------------------------
 class Solucao:

@@ -1,8 +1,19 @@
 # ---------------------------------------------------------------------------
 # 70. Climbing Stairs
-# Para chegar ao degrau i, ou viemos do degrau i-1 (1 passo) ou do i-2
-# (2 passos). Logo, formas(i) = formas(i-1) + formas(i-2), que é Fibonacci.
-# Só precisamos guardar os dois últimos valores.
+# https://leetcode.com/problems/climbing-stairs/
+#
+# Problema: uma escada tem n degraus e a cada vez podemos subir 1 ou 2
+# degraus. De quantas formas distintas podemos chegar ao topo?
+#
+# Exemplo:
+#   Entrada: n = 2
+#   Saída: 2
+#   Explicação: há duas formas: 1 passo + 1 passo, ou 2 passos.
+#
+# Abordagem: para chegar ao degrau i, ou viemos do degrau i-1 (1 passo) ou do
+# i-2 (2 passos). Logo, formas(i) = formas(i-1) + formas(i-2), que é
+# Fibonacci. Só precisamos guardar os dois últimos valores.
+#
 # Tempo: O(n)
 # Espaço: O(1)
 # ---------------------------------------------------------------------------

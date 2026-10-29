@@ -1,14 +1,28 @@
 # ---------------------------------------------------------------------------
 # 72. Edit Distance
-# tabela[i][j] = menor número de operações para transformar word1[:i]
-# em word2[:j].
+# https://leetcode.com/problems/edit-distance/
+#
+# Problema: dadas word1 e word2, retornar o menor número de operações
+# (inserir, remover ou substituir um caractere) para transformar word1 em
+# word2.
+#
+# Exemplo:
+#   Entrada: word1 = "horse", word2 = "ros"
+#   Saída: 3
+#   Explicação: horse -> rorse (substitui 'h' por 'r')
+#               rorse -> rose (remove 'r')
+#               rose -> ros (remove 'e')
+#
+# Abordagem: tabela[i][j] = menor número de operações para transformar
+# word1[:i] em word2[:j].
 # - Caracteres iguais: não custa nada, tabela[i-1][j-1].
 # - Diferentes: 1 + o menor entre
 #     inserir   -> tabela[i][j-1]
 #     remover   -> tabela[i-1][j]
 #     substituir -> tabela[i-1][j-1]
 # Caso base: transformar algo em string vazia custa o tamanho dela.
-# Tempo: O(m * n)
+#
+# Tempo: O(m * n)   (m = len(word1), n = len(word2))
 # Espaço: O(m * n)
 # ---------------------------------------------------------------------------
 class Solucao:
