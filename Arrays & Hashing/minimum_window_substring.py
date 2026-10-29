@@ -1,15 +1,28 @@
-from collections import Counter
-
-
 # ---------------------------------------------------------------------------
 # 76. Minimum Window Substring
-# Janela deslizante: expandimos a direita até a janela conter todos os
-# caracteres de t (com as quantidades certas); depois encolhemos a esquerda
-# enquanto ela continuar válida, registrando a menor janela encontrada.
+# https://leetcode.com/problems/minimum-window-substring/
+#
+# Problema: dadas as strings s e t, retornar a menor substring de s que
+# contém todos os caracteres de t (incluindo repetidos). Se não existir,
+# retornar "".
+#
+# Exemplo:
+#   Entrada: s = "ADOBECODEBANC", t = "ABC"
+#   Saída: "BANC"
+#   Explicação: a menor janela "BANC" contém 'A', 'B' e 'C' da string t.
+#
+# Abordagem: janela deslizante; expandimos a direita até a janela conter
+# todos os caracteres de t (com as quantidades certas) e então encolhemos a
+# esquerda enquanto ela continuar válida, registrando a menor janela.
 # "faltando" conta quantos caracteres de t ainda não estão cobertos.
+#
 # Tempo: O(m + n)   (m = len(s), n = len(t))
 # Espaço: O(tamanho do alfabeto)
 # ---------------------------------------------------------------------------
+
+from collections import Counter
+
+
 def min_window(s: str, t: str) -> str:
     if not t or not s:
         return ""

@@ -1,14 +1,31 @@
+# ---------------------------------------------------------------------------
+# 380. Insert Delete GetRandom O(1)
+# https://leetcode.com/problems/insert-delete-getrandom-o1/
+#
+# Problema: implementar a classe RandomizedSet com insert(val), remove(val)
+# (retornam true se a operação mudou o conjunto) e getRandom() (retorna um
+# elemento aleatório, todos com a mesma probabilidade), todas em O(1) médio.
+#
+# Exemplo:
+#   Entrada: ["RandomizedSet","insert","remove","insert","getRandom",
+#             "remove","insert","getRandom"]
+#            [[],[1],[2],[2],[],[1],[2],[]]
+#   Saída: [null,true,false,true,2,true,false,2]
+#   Explicação: insere 1 (true); remove 2 inexistente (false); insere 2
+#   (true); getRandom retorna 1 ou 2; remove 1 (true); 2 já existe (false);
+#   getRandom só pode retornar 2.
+#
+# Abordagem: uma lista permite sortear em O(1), e um dicionário valor ->
+# índice permite achar o elemento em O(1). Para remover em O(1) sem deixar
+# buraco na lista, trocamos o elemento com o último e fazemos pop().
+#
+# Tempo: O(1) em média por insert/remove/getRandom
+# Espaço: O(n)
+# ---------------------------------------------------------------------------
+
 import random
 
 
-# ---------------------------------------------------------------------------
-# 380. Insert Delete GetRandom O(1)
-# Uma lista permite sortear em O(1), e um dicionário valor -> índice permite
-# achar o elemento em O(1). Para remover em O(1) sem deixar buraco na lista,
-# trocamos o elemento com o último e fazemos pop().
-# Tempo: O(1) em média para insert, remove e getRandom
-# Espaço: O(n)
-# ---------------------------------------------------------------------------
 class RandomizedSet:
     def __init__(self):
         self.valores = []
