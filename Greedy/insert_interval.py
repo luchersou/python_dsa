@@ -1,12 +1,21 @@
 # ---------------------------------------------------------------------------
 # 57. Insert Interval
-# Os intervalos já estão ordenados e não se sobrepõem. Percorremos em três
-# fases:
-# 1. Intervalos que terminam antes do novo começar: entram como estão.
-# 2. Intervalos que se sobrepõem ao novo: mesclamos todos com ele.
-# 3. Intervalos que começam depois do novo terminar: entram como estão.
+# https://leetcode.com/problems/insert-interval/
+#
+# Problema: Dada uma lista de intervalos ordenados e sem sobreposição, inserir
+# newInterval mantendo a lista ordenada e mesclando as sobreposições.
+#
+# Exemplo:
+#   Entrada: intervals = [[1,3],[6,9]], newInterval = [2,5]
+#   Saída: [[1,5],[6,9]]
+#
+# Abordagem: Percorre em três fases: (1) intervalos que terminam antes do
+# novo começar entram como estão; (2) os que se sobrepõem ao novo são
+# mesclados com ele; (3) os que começam depois do novo terminar entram como
+# estão.
+#
 # Tempo: O(n)
-# Espaço: O(n) para o resultado
+# Espaço: O(n)   (para o resultado)
 # ---------------------------------------------------------------------------
 class Solucao:
     def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:

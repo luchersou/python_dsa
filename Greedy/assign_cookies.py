@@ -1,3 +1,24 @@
+# ---------------------------------------------------------------------------
+# 455. Assign Cookies
+# https://leetcode.com/problems/assign-cookies/
+#
+# Problema: Cada criança i tem uma gula g[i] e cada biscoito j um tamanho
+# s[j]. A criança fica satisfeita se receber um biscoito com s[j] >= g[i]
+# (no máximo um por criança). Retornar o máximo de crianças satisfeitas.
+#
+# Exemplo:
+#   Entrada: g = [1,2,3], s = [1,1]
+#   Saída: 1
+#   Explicação: Há 3 crianças e 2 biscoitos. Como os dois biscoitos têm
+#   tamanho 1, só a criança com gula 1 pode ser satisfeita.
+#
+# Abordagem: Ordena gulas e biscoitos e usa dois ponteiros: cada biscoito é
+# dado à criança menos gulosa ainda não satisfeita, se couber; senão, é
+# descartado.
+#
+# Tempo: O(n log n + m log m)   (n = crianças, m = biscoitos)
+# Espaço: O(n + m)   (cópias ordenadas)
+# ---------------------------------------------------------------------------
 class Solucao:
     def findContentChildren(self, g: list[int], s: list[int]) -> int:
         gulas_das_criancas = sorted(g)

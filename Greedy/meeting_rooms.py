@@ -1,10 +1,19 @@
 # ---------------------------------------------------------------------------
 # 252. Meeting Rooms (Premium)
-# Uma pessoa consegue ir a todas as reuniões se nenhuma se sobrepõe.
-# Ordenando por início, basta checar se alguma reunião começa antes da
+# https://leetcode.com/problems/meeting-rooms/
+#
+# Problema: Dado um array de intervalos de reuniões [início, fim], determinar
+# se uma pessoa consegue participar de todas, ou seja, se nenhuma se sobrepõe.
+#
+# Exemplo:
+#   Entrada: intervals = [[0,30],[5,10],[15,20]]
+#   Saída: false
+#
+# Abordagem: Ordena por início e verifica se alguma reunião começa antes da
 # anterior terminar.
+#
 # Tempo: O(n log n)
-# Espaço: O(n) por causa da ordenação
+# Espaço: O(n)   (por causa da ordenação)
 # ---------------------------------------------------------------------------
 class Solucao:
     def canAttendMeetings(self, intervals: list[list[int]]) -> bool:
