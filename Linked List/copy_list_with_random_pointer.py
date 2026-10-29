@@ -1,3 +1,23 @@
+# ---------------------------------------------------------------------------
+# 138. Copy List with Random Pointer
+# https://leetcode.com/problems/copy-list-with-random-pointer/
+#
+# Problema: cada nó da lista tem, além de 'proximo', um ponteiro 'aleatorio'
+# que aponta para qualquer nó da lista (ou None). Fazer uma cópia profunda da
+# lista, incluindo os ponteiros 'aleatorio'.
+#
+# Exemplo:
+#   Entrada: head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
+#   Saída: [[7,null],[13,0],[11,4],[10,2],[1,0]]
+#
+# Abordagem: usar um dicionário para mapear "nó original" -> "nó copiado".
+# Primeiro criamos todas as cópias; depois ligamos proximo e aleatorio,
+# já sabendo pra qual cópia cada ponteiro original deve apontar.
+#
+# Tempo: O(n)
+# Espaço: O(n)
+# ---------------------------------------------------------------------------
+
 class NoComPonteiroAleatorio:
     def __init__(self, valor, proximo=None, aleatorio=None):
         self.valor = valor
@@ -6,12 +26,6 @@ class NoComPonteiroAleatorio:
 
 
 def copiar_lista_com_ponteiro_aleatorio(cabeca: NoComPonteiroAleatorio) -> NoComPonteiroAleatorio:
-    """
-    Copia a lista, incluindo os ponteiros 'aleatorio'.
-    Ideia: usar um dicionário para mapear "nó original" -> "nó copiado".
-    Assim, quando formos ligar os ponteiros (proximo e aleatorio),
-    já sabemos pra qual cópia cada ponteiro original deve apontar.
-    """
     if cabeca is None:
         return None
 

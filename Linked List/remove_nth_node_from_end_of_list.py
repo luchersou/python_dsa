@@ -1,10 +1,22 @@
+# ---------------------------------------------------------------------------
+# 19. Remove Nth Node From End of List
+# https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+#
+# Problema: remove o n-ésimo nó contando do fim da lista e retorna a cabeça.
+#
+# Exemplo:
+#   Entrada: head = [1,2,3,4,5], n = 2
+#   Saída: [1,2,3,5]
+#
+# Abordagem: dois ponteiros com uma distância de n nós entre eles. Quando o
+# ponteiro da frente chega ao fim, o de trás está exatamente no nó anterior
+# ao que precisa ser removido.
+#
+# Tempo: O(L)   (L = tamanho da lista)
+# Espaço: O(1)
+# ---------------------------------------------------------------------------
+
 def remover_enesimo_do_fim(cabeca: No, n: int) -> No:
-    """
-    Remove o n-ésimo nó contando do fim da lista.
-    Ideia: dois ponteiros com uma distância de n nós entre eles.
-    Quando o ponteiro da frente chega ao fim, o de trás está
-    exatamente no nó anterior ao que precisa ser removido.
-    """
     no_fictício = No(valor=None, proximo=cabeca)
     ponteiro_frente = no_fictício
     ponteiro_tras = no_fictício

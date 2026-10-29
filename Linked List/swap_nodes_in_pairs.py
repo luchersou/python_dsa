@@ -1,10 +1,23 @@
+# ---------------------------------------------------------------------------
+# 24. Swap Nodes in Pairs
+# https://leetcode.com/problems/swap-nodes-in-pairs/
+#
+# Problema: troca os nós em pares adjacentes e retorna a cabeça, sem alterar
+# os valores (apenas os próprios nós mudam de lugar).
+#
+# Exemplo:
+#   Entrada: head = [1,2,3,4]
+#   Saída: [2,1,4,3]
+#
+# Abordagem: usar um nó fictício antes da cabeça e, para cada par de nós,
+# religar as três setas necessárias (fictício/anterior -> segundo,
+# segundo -> primeiro, primeiro -> resto da lista).
+#
+# Tempo: O(n)
+# Espaço: O(1)
+# ---------------------------------------------------------------------------
+
 def trocar_pares(cabeca: No) -> No:
-    """
-    Troca os nós em pares adjacentes.
-    Ideia: usar um nó fictício antes da cabeça, e para cada par
-    de nós, religar as três setas necessárias (fictício/anterior
-    -> segundo, segundo -> primeiro, primeiro -> resto da lista).
-    """
     no_fictício = No(valor=None, proximo=cabeca)
     no_anterior_ao_par = no_fictício
 

@@ -1,10 +1,23 @@
+# ---------------------------------------------------------------------------
+# 21. Merge Two Sorted Lists
+# https://leetcode.com/problems/merge-two-sorted-lists/
+#
+# Problema: mescla duas listas encadeadas já ordenadas em uma única lista
+# ordenada, reaproveitando os nós das duas.
+#
+# Exemplo:
+#   Entrada: list1 = [1,2,4], list2 = [1,3,4]
+#   Saída: [1,1,2,3,4,4]
+#
+# Abordagem: usar um nó "fictício" (dummy) para simplificar a montagem da
+# lista de resultado, e ir comparando os valores das duas listas, sempre
+# escolhendo o menor. Quando uma acaba, penduramos o resto da outra.
+#
+# Tempo: O(m + n)   (m, n = tamanhos das listas)
+# Espaço: O(1)
+# ---------------------------------------------------------------------------
+
 def mesclar_listas_ordenadas(lista1: No, lista2: No) -> No:
-    """
-    Mescla duas listas já ordenadas em uma única lista ordenada.
-    Ideia: usar um nó "fictício" (dummy) para simplificar a
-    montagem da lista de resultado, e ir comparando os valores
-    das duas listas, sempre escolhendo o menor.
-    """
     no_fictício = No(valor=None)  # nó auxiliar, não faz parte do resultado
     atual = no_fictício
 

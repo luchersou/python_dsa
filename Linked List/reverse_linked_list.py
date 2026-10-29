@@ -1,9 +1,21 @@
+# ---------------------------------------------------------------------------
+# 206. Reverse Linked List
+# https://leetcode.com/problems/reverse-linked-list/
+#
+# Problema: inverte a lista encadeada e retorna a nova cabeça.
+#
+# Exemplo:
+#   Entrada: head = [1,2,3,4,5]
+#   Saída: [5,4,3,2,1]
+#
+# Abordagem: caminhar pela lista trocando a direção das setas (proximo) uma a
+# uma, guardando sempre o nó anterior.
+#
+# Tempo: O(n)
+# Espaço: O(1)
+# ---------------------------------------------------------------------------
+
 def inverter_lista(cabeca: No) -> No:
-    """
-    Inverte a lista encadeada e retorna a nova cabeça.
-    Ideia: caminhar pela lista trocando a direção das setas
-    (proximo) uma a uma, guardando sempre o nó anterior.
-    """
     anterior = None
     atual = cabeca
 

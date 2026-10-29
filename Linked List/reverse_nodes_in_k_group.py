@@ -1,18 +1,29 @@
+# ---------------------------------------------------------------------------
+# 25. Reverse Nodes in k-Group
+# https://leetcode.com/problems/reverse-nodes-in-k-group/
+#
+# Problema: inverter os nós da lista de k em k e retornar a lista modificada.
+# Se sobrarem menos de k nós no final, eles ficam como estão.
+#
+# Exemplo:
+#   Entrada: head = [1,2,3,4,5], k = 2
+#   Saída: [2,1,4,3,5]
+#
+# Abordagem: andamos de grupo em grupo. Para cada grupo:
+# 1. Verificamos se ainda existem k nós; se não, o resto fica como está.
+# 2. Invertemos os k nós (igual ao Reverse Linked List).
+# 3. Religamos o grupo invertido com o que vem antes e depois.
+#
+# Tempo: O(n)
+# Espaço: O(1)
+# ---------------------------------------------------------------------------
+
 class No:
     def __init__(self, valor=0, proximo=None):
         self.valor = valor
         self.proximo = proximo
 
 
-# ---------------------------------------------------------------------------
-# 25. Reverse Nodes in k-Group
-# Andamos de grupo em grupo. Para cada grupo:
-# 1. Verificamos se ainda existem k nós; se não, o resto fica como está.
-# 2. Invertemos os k nós (igual ao Reverse Linked List).
-# 3. Religamos o grupo invertido com o que vem antes e depois.
-# Tempo: O(n)
-# Espaço: O(1)
-# ---------------------------------------------------------------------------
 def inverter_em_grupos(cabeca: No, k: int) -> No:
     no_ficticio = No(proximo=cabeca)
     antes_do_grupo = no_ficticio

@@ -1,13 +1,24 @@
-def reordenar_lista(cabeca: No) -> None:
-    """
-    Reordena a lista no padrão: primeiro, último, segundo,
-    penúltimo, terceiro, antepenúltimo...
+# ---------------------------------------------------------------------------
+# 143. Reorder List
+# https://leetcode.com/problems/reorder-list/
+#
+# Problema: reordena a lista (no lugar) no padrão: primeiro, último, segundo,
+# penúltimo, terceiro, antepenúltimo...
+#
+# Exemplo:
+#   Entrada: head = [1,2,3,4]
+#   Saída: [1,4,2,3]
+#
+# Abordagem em 3 passos (cada um simples e testável sozinho):
+# 1. Achar o meio da lista (ponteiro lento/rápido)
+# 2. Inverter a segunda metade
+# 3. Intercalar as duas metades
+#
+# Tempo: O(n)
+# Espaço: O(1)
+# ---------------------------------------------------------------------------
 
-    Estratégia em 3 passos (cada um simples e testável sozinho):
-    1. Achar o meio da lista (ponteiro lento/rápido)
-    2. Inverter a segunda metade
-    3. Intercalar as duas metades
-    """
+def reordenar_lista(cabeca: No) -> None:
     if cabeca is None or cabeca.proximo is None:
         return
 

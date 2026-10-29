@@ -1,12 +1,24 @@
-def somar_dois_numeros(lista1: No, lista2: No) -> No:
-    """
-    Soma dois números representados como listas encadeadas,
-    onde cada nó é um dígito e os números estão na ordem inversa
-    (o primeiro nó é a unidade, depois a dezena, etc).
+# ---------------------------------------------------------------------------
+# 2. Add Two Numbers
+# https://leetcode.com/problems/add-two-numbers/
+#
+# Problema: soma dois números representados como listas encadeadas, onde cada
+# nó é um dígito e os números estão na ordem inversa (o primeiro nó é a
+# unidade, depois a dezena, etc). Retornar a soma no mesmo formato.
+#
+# Exemplo:
+#   Entrada: l1 = [2,4,3], l2 = [5,6,4]
+#   Saída: [7,0,8]
+#   Explicação: 342 + 465 = 807.
+#
+# Abordagem: simular a soma "na mão", dígito por dígito, carregando o
+# "vai um" (carry) pra próxima casa.
+#
+# Tempo: O(max(m, n))   (m, n = tamanhos das listas)
+# Espaço: O(max(m, n)) para a lista resultado (O(1) extra)
+# ---------------------------------------------------------------------------
 
-    Ideia: simular a soma "na mão", dígito por dígito,
-    carregando o "vai um" (carry) pra próxima casa.
-    """
+def somar_dois_numeros(lista1: No, lista2: No) -> No:
     no_fictício = No(valor=None)
     atual_resultado = no_fictício
     vai_um = 0

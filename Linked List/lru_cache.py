@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------------------
+# 146. LRU Cache
+# https://leetcode.com/problems/lru-cache/
+#
+# Problema: cache com capacidade limitada, com get e put em O(1). Quando lota,
+# remove o item usado menos recentemente (Least Recently Used).
+#
+# Exemplo:
+#   Entrada: ["LRUCache", "put", "put", "get", "put", "get", "put", "get",
+#             "get", "get"]
+#            [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]
+#   Saída: [null, null, null, 1, null, -1, null, -1, 3, 4]
+#
+# Abordagem: combinar um dicionário (acesso O(1) por chave) com uma lista
+# duplamente encadeada (pra saber a ordem de uso):
+# - Nós mais recentes ficam perto da cabeça; mais antigos, perto da cauda
+# - Toda vez que um item é usado (get ou put), ele vai pra cabeça
+# - Quando precisa remover, remove o que está na cauda
+#
+# Tempo: O(1) por get/put
+# Espaço: O(capacidade)
+# ---------------------------------------------------------------------------
+
 class NoDuplo:
     """Nó de uma lista duplamente encadeada: aponta pra frente e pra trás."""
     def __init__(self, chave=None, valor=None):
@@ -8,18 +31,6 @@ class NoDuplo:
 
 
 class LRUCache:
-    """
-    Cache com capacidade limitada. Quando lota, remove o item
-    usado menos recentemente (Least Recently Used).
-
-    Estratégia: combinar um dicionário (acesso O(1) por chave)
-    com uma lista duplamente encadeada (pra saber a ordem de uso).
-
-    - Nós mais recentes ficam perto da cabeça (direita)
-    - Nós mais antigos ficam perto da cauda (esquerda)
-    - Toda vez que um item é usado (get ou put), ele vai pra cabeça
-    - Quando precisa remover, remove o que está na cauda
-    """
 
     def __init__(self, capacidade: int):
         self.capacidade = capacidade

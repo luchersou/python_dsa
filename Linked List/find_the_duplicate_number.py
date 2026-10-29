@@ -1,14 +1,26 @@
-def encontrar_numero_duplicado(numeros: list[int]) -> int:
-    """
-    Encontra o número duplicado tratando o array como se fosse
-    uma lista encadeada: o valor de cada posição aponta para
-    o índice da próxima posição a visitar.
+# ---------------------------------------------------------------------------
+# 287. Find the Duplicate Number
+# https://leetcode.com/problems/find-the-duplicate-number/
+#
+# Problema: dado um array com n + 1 inteiros, cada um no intervalo [1, n],
+# existe exatamente um número repetido (podendo aparecer várias vezes).
+# Retorná-lo sem modificar o array e usando espaço extra constante.
+#
+# Exemplo:
+#   Entrada: nums = [1,3,4,2,2]
+#   Saída: 2
+#
+# Abordagem: tratar o array como uma lista encadeada (o valor de cada posição
+# aponta para o índice da próxima). O número repetido faz dois índices
+# apontarem pro mesmo lugar, criando um ciclo, como em 141. Linked List Cycle.
+# Usamos Tartaruga e Lebre (Floyd) para achar o início do ciclo.
+# Também há uma versão simples com conjunto (espaço O(n)).
+#
+# Tempo: O(n)
+# Espaço: O(1) (Floyd); O(n) na versão com conjunto
+# ---------------------------------------------------------------------------
 
-    Como existe um número repetido, dois índices diferentes
-    vão apontar pro mesmo lugar em algum momento — isso cria
-    um ciclo, igual no exercício 54 (Linked List Cycle).
-    Usamos a mesma técnica: Tartaruga e Lebre (Floyd).
-    """
+def encontrar_numero_duplicado(numeros: list[int]) -> int:
     lento = numeros[0]
     rapido = numeros[0]
 
