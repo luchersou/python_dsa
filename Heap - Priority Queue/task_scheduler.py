@@ -16,9 +16,15 @@
 # tempo executamos a tarefa mais frequente disponível e a colocamos numa fila
 # de espera até poder voltar ao heap.
 #
-# Tempo: O(t + T)   (t = quantidade de tarefas, T = tempo total retornado;
+# Versão otimizada (menor_tempo_total_otimizado): fórmula. A tarefa mais
+# frequente (f vezes) cria f - 1 blocos de tamanho n + 1, mais uma última
+# rodada com as tarefas empatadas em f. Se sobrar tarefa demais para caber
+# nos buracos, não há ociosidade e a resposta é a própria quantidade.
+#
+# Tempo: menor_tempo_total: O(t + T); menor_tempo_total_otimizado: O(t)
+#        (t = quantidade de tarefas, T = tempo total retornado;
 #        o heap tem no máximo 26 tarefas distintas)
-# Espaço: O(1)   (no máximo 26 tarefas distintas no heap e na fila)
+# Espaço: O(1)   (no máximo 26 tarefas distintas no heap, fila e contagem)
 # ---------------------------------------------------------------------------
 
 import heapq
@@ -51,3 +57,18 @@ class Solucao:
                 heapq.heappush(heap_maximo, -contagem_restante)
 
         return tempo_atual
+
+    def menor_tempo_total_otimizado(self, tarefas: list[str], tempo_de_espera: int) -> int:
+        contagem_por_tarefa = Counter(tarefas)
+
+        maior_frequencia = max(contagem_por_tarefa.values())
+        # quantas tarefas empatam na maior frequência (formam a última rodada)
+        tarefas_com_maior_frequencia = sum(
+            1 for contagem in contagem_por_tarefa.values() if contagem == maior_frequencia
+        )
+
+        # f - 1 blocos completos de tamanho n + 1, mais a última rodada
+        tempo_com_ociosidade = (maior_frequencia - 1) * (tempo_de_espera + 1) + tarefas_com_maior_frequencia
+
+        # se as tarefas não cabem nos blocos, não sobra ociosidade nenhuma
+        return max(len(tarefas), tempo_com_ociosidade)
