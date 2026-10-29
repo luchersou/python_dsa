@@ -14,6 +14,9 @@
 # espaço entre dois caracteres (tamanho par). Para cada centro, expandimos
 # para os lados enquanto as pontas forem iguais.
 #
+# Observação: existe o algoritmo de Manacher, O(n), raramente cobrado em
+# entrevista; a expansão por centros é a resposta esperada.
+#
 # Tempo: O(n²)
 # Espaço: O(1)   (sem contar a string retornada)
 # ---------------------------------------------------------------------------

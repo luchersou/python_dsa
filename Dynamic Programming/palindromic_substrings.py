@@ -14,6 +14,9 @@
 # dois): cada expansão bem-sucedida é um palíndromo novo, então apenas
 # contamos.
 #
+# Observação: existe o algoritmo de Manacher, O(n), raramente cobrado em
+# entrevista; a expansão por centros é a resposta esperada.
+#
 # Tempo: O(n²)
 # Espaço: O(1)
 # ---------------------------------------------------------------------------

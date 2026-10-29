@@ -22,8 +22,12 @@
 #     substituir -> tabela[i-1][j-1]
 # Caso base: transformar algo em string vazia custa o tamanho dela.
 #
+# Versão otimizada (minDistanceOtimizado): cada linha só depende da anterior,
+# então guardamos uma linha só, indexada pela palavra mais curta (a distância
+# é simétrica, podemos trocar as palavras).
+#
 # Tempo: O(m * n)   (m = len(word1), n = len(word2))
-# Espaço: O(m * n)
+# Espaço: minDistance: O(m * n); minDistanceOtimizado: O(min(m, n))
 # ---------------------------------------------------------------------------
 class Solucao:
     def minDistance(self, word1: str, word2: str) -> int:
@@ -47,3 +51,28 @@ class Solucao:
                     )
 
         return tabela[linhas][colunas]
+
+    def minDistanceOtimizado(self, word1: str, word2: str) -> int:
+        # A distância é simétrica: deixamos a palavra mais curta nas colunas
+        if len(word2) > len(word1):
+            word1, word2 = word2, word1
+
+        colunas = len(word2)
+        linha_anterior = list(range(colunas + 1))  # inserir todos os j caracteres
+
+        for i in range(1, len(word1) + 1):
+            linha_atual = [i] + [0] * colunas  # remover todos os i caracteres
+
+            for j in range(1, colunas + 1):
+                if word1[i - 1] == word2[j - 1]:
+                    linha_atual[j] = linha_anterior[j - 1]
+                else:
+                    linha_atual[j] = 1 + min(
+                        linha_atual[j - 1],        # inserir
+                        linha_anterior[j],         # remover
+                        linha_anterior[j - 1],     # substituir
+                    )
+
+            linha_anterior = linha_atual
+
+        return linha_anterior[colunas]
