@@ -1,8 +1,23 @@
+# ---------------------------------------------------------------------------
+# 17. Letter Combinations of a Phone Number
+# https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+#
+# Problema: Dada uma string com dígitos de 2 a 9, retornar todas as
+# combinações de letras que o número pode representar, de acordo com o
+# mapeamento de um teclado de telefone.
+#
+# Exemplo:
+#   Entrada: digits = "23"
+#   Saída: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+#
+# Abordagem: Backtracking dígito a dígito: para cada letra do dígito atual,
+# concatena à combinação parcial e desce para o próximo dígito. Quando o
+# tamanho da combinação iguala o da entrada, salva o resultado.
+#
+# Tempo: O(n * 4^n)   (n = qtd. de dígitos; até 4 letras por dígito)
+# Espaço: O(n^2) (n frames com strings de até n chars; sem contar a saída)
+# ---------------------------------------------------------------------------
 def combinacoes_de_letras(digitos: str) -> list[str]:
-    """
-    Dado uma sequência de dígitos (2-9), retorna todas as combinações
-    de letras que eles podem representar, como num teclado de telefone antigo.
-    """
     if not digitos:
         return []
 

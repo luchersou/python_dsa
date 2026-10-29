@@ -1,8 +1,22 @@
+# ---------------------------------------------------------------------------
+# 90. Subsets II
+# https://leetcode.com/problems/subsets-ii/
+#
+# Problema: Dado um array 'nums' que pode conter duplicatas, retornar todos
+# os subconjuntos possíveis (power set) sem subconjuntos repetidos.
+#
+# Exemplo:
+#   Entrada: nums = [1,2,2]
+#   Saída: [[],[1],[1,2],[1,2,2],[2],[2,2]]
+#
+# Abordagem: Ordena para agrupar duplicatas e faz o backtracking de Subsets,
+# pulando um número quando ele é igual ao anterior no MESMO nível da recursão
+# (só a primeira ocorrência de cada valor inicia um ramo).
+#
+# Tempo: O(n * 2^n)   (inclui ordenação O(n log n))
+# Espaço: O(n) (cópia ordenada + recursão, sem contar a saída)
+# ---------------------------------------------------------------------------
 def subconjuntos_com_duplicatas(numeros: list[int]) -> list[list[int]]:
-    """
-    Gera todos os subconjuntos únicos de uma lista que pode conter números duplicados.
-    Ex: [1,2,2] -> [[], [1], [1,2], [1,2,2], [2], [2,2]]
-    """
     numeros_ordenados = sorted(numeros)  # ordenar ajuda a agrupar duplicatas
     resultado = []
 

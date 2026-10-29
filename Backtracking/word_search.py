@@ -1,8 +1,24 @@
+# ---------------------------------------------------------------------------
+# 79. Word Search
+# https://leetcode.com/problems/word-search/
+#
+# Problema: Dada uma grade m x n de caracteres 'board' e uma string 'word',
+# retornar true se 'word' existe na grade, formada por células adjacentes
+# (horizontal/vertical), sem usar a mesma célula mais de uma vez.
+#
+# Exemplo:
+#   Entrada: board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]],
+#            word = "ABCCED"
+#   Saída: true
+#
+# Abordagem: Para cada célula, DFS com backtracking: se a letra bate, marca
+# a célula com "#" (visitada), explora os 4 vizinhos com a próxima letra e
+# restaura a letra original ao voltar.
+#
+# Tempo: O(m * n * 4^L)   (m x n = grade, L = tamanho da palavra)
+# Espaço: O(L) de recursão (marcação feita no próprio tabuleiro)
+# ---------------------------------------------------------------------------
 def existe_palavra(tabuleiro: list[list[str]], palavra: str) -> bool:
-    """
-    Verifica se 'palavra' pode ser formada percorrendo células adjacentes
-    (cima, baixo, esquerda, direita) do tabuleiro, sem repetir uma célula.
-    """
     total_linhas = len(tabuleiro)
     total_colunas = len(tabuleiro[0])
 
